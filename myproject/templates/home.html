@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="container">
+    <div class="container">
+        <h1 class="text-center">Add Member Data</h1>
+    </div>
+    <div class="container">
+        <form action="" method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="fname" class="form-label">First Name</label>
+                <input type="text" class="form-control" name="fname"/>
+            </div>
+            <div class="mb-3">
+                <label for="lname" class="form-label">Last Name</label>
+                <input type="text" class="form-control" name="lname"/>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" name="email"/>
+            </div>
+            <div class="mb-3">
+                <label for="contact" class="form-label">Contact</label>
+                <input type="text" class="form-control" name="contact"/>
+            </div>
+            <button type="submit" class="btn btn-dark sm">Submit</button>
+        </form>
+    </div>
+</div>
+<div class="container">
+    <div class="container">
+        <h2 class="text-center">All Member Data</h2>
+    </div>
+    <div class="container">
+        <table class="table">
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Contact</th>
+            </tr>
+            {% for item in all %}
+            <tr>
+                <td>{{item.fname}}</td>
+                <td>{{item.lname}}</td>
+                <td>{{item.email}}</td>
+                <td>{{item.contact}}</td>
+                <td>
+                    <a href="/update/{{item.id}}" class="btn btn-dark sm">Update</a>
+                    <a href="/delete/{{item.id}}" class="btn btn-dark sm">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+    </div>
+</div>
+{% endblock body %}

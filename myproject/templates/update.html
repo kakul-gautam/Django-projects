@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="container">
+    <h1>Update Member</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{form.fname}}
+        {{form.lname}}
+        {{form.email}}
+        {{form.contact}}
+        <button type="submit" class="btn btn-primary">Update</button>
+    </form>
+{% endblock body%}
